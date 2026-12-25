@@ -6,6 +6,7 @@ import Amenities from "./components/Amenities";
 import Location from "./components/Location";
 import Footer from "./components/Footer";
 import FloatingActions from "./components/FloatingActions";
+import Highlights from "./components/Highlights";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Navbar />
       <Hero />
       <Overview/>
+      <Highlights/>
       <FloorPlans/>
       <Amenities/>
       <Location/>

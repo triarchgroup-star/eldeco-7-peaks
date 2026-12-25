@@ -1,5 +1,5 @@
 // app/data/projectConfig.ts
-export const BASE_PATH = "/7peaks";
+export const BASE_PATH = "/quintessence"; // Update basePath & redirect in next.config.ts to match
 export type TypologyGroup = "All" | "3 BHK" | "4 BHK" | "Penthouse";
 
 export interface UnitConfig {
@@ -8,6 +8,7 @@ export interface UnitConfig {
   name: string;
   sizeSqFt: string;
   price: string;
+  eoiAmount?: string;
   tag: string;
   specs: string[];
   planImage: string;
@@ -66,24 +67,28 @@ export const ITEM_REVEAL = {
 };
 
 /* ============================================================================
-   PROJECT DATA CONFIGURATION
+   PROJECT DATA CONFIGURATION — ELDECO QUINTESSENCE
    ============================================================================ */
 export const PROJECT_CONFIG = {
   project: {
-    name: "Eldeco 7 Peaks Residences",
-    shortName: "Eldeco 7 Peaks",
+    name: "Eldeco Quintessence",
+    shortName: "Eldeco Quintessence",
     partnerLabel: "Authorised Channel Partner",
     developer: "Eldeco Group",
-    locationShort: "Sector Omicron I, Greater Noida", // Update to "Sector Omicron 1A" if preferred
-    address: "Sector Omicron I, Greater Noida, Uttar Pradesh",
-    landParcel: "8 Acres",
-    towers: "7 Standalone Towers (G+30)", // PDF also mentions 35-storey; confirm & update here
-    totalUnits: "820 Exclusive Homes", // PDF highlight box says 800; confirm & update here
-    startingPrice: "₹1.84 Cr* Onwards",
-    reraNumber: "UPRERAPRJ106523/01/2026",
+    locationShort: "Sector Sigma 3, Greater Noida",
+    address: "Plot No. 151, Sector Sigma 3, Greater Noida, Uttar Pradesh",
+    landParcel: "Approx. 8 Acres",
+    towers: "7 Towers",
+    totalUnits: "840 Exclusive Homes",
+    clubhouse: "1 Lakh Sq. Ft. Clubhouse",
+    startingBsp: "₹11,500 / Sq. Ft.*",
+    startingPrice: "₹11,500/Sq. Ft.*",
+    allotmentSchedule: "1st Week of January 2027",
+    possession: "August 2031",
+    reraNumber: "UPRERAPRJ619565/12/2026",
     reraUrl: "https://www.up-rera.in",
     logoPath: `${BASE_PATH}/logo.png`,
-    domain: "https://eldicoproperty.in/7peaks",
+    domain: "https://eldicoproperty.in/quintessence",
     thankYouRoute: "/thank-you",
   },
 
@@ -92,12 +97,14 @@ export const PROJECT_CONFIG = {
     phoneHref: "tel:+919910374156",
     whatsappNumber: "917042080055",
     whatsappHref:
-      "https://wa.me/917042080055?text=Hi%2C%20I%20am%20interested%20in%20Eldeco%207%20Peaks%20Residences%2C%20Sector%20Omicron%20I%2C%20Greater%20Noida.%20Please%20share%20the%20brochure%2C%20floor%20plans%2C%20and%20price%20list.",
+      "https://wa.me/917042080055?text=Hi%2C%20I%20am%20interested%20in%20Eldeco%20Quintessence%2C%20Sector%20Sigma%203%2C%20Greater%20Noida.%20Please%20share%20EOI%20details%2C%20floor%20plans%2C%20and%20the%20price%20list.",
     email: "realtyfmleads@gmail.com",
     leadApiEndpoint: `${BASE_PATH}/api/lead`,
   },
+
   navLinks: [
     { label: "Overview", href: "#overview" },
+    { label: "Highlights", href: "#highlights" },
     { label: "Floor Plans", href: "#floorplans" },
     { label: "Amenities", href: "#amenities" },
     // { label: "Gallery", href: "#gallery" },
@@ -105,116 +112,123 @@ export const PROJECT_CONFIG = {
   ],
 
   hero: {
-    eyebrow: "Sector Omicron I • Greater Noida",
-    headline: "Eldeco 7 Peaks",
-    headlineAccent: "Residences",
-    subline: "Spacious 3 & 4 BHK Luxury Homes Across 8 Acres",
-    banners: [
-      "/banners/banner1.png",
-      "/banners/banner2.png",
-    ],
+    eyebrow: "Sector Sigma 3 • Greater Noida",
+    headline: "Eldeco",
+    headlineAccent: "Quintessence",
+    subline:
+      "Where Luxury Meets Wellness. Modern Glass-Facade 3 & 4 BHK Residences Across Approx. 8 Acres.",
+    banners: ["/banners/banner1.png", "/banners/banner2.png"],
     quickMetrics: [
-      { label: "Land Parcel", value: "8 Acres" },
-      { label: "Configuration", value: "3 & 4 BHK" },
-      { label: "Towers", value: "7 Towers" },
-      { label: "Starting Price", value: "₹1.84 Cr*" },
+      { label: "Land Parcel", value: "Approx. 8 Acres" },
+      { label: "Towers | Units", value: "7 | 840 Units" },
+      { label: "Clubhouse", value: "1 Lakh Sq. Ft." },
+      { label: "Starting BSP", value: "₹11,500/Sq. Ft.*" },
     ],
   },
 
   overview: {
-    eyebrow: "Project Overview",
-    title: "Thoughtful Low-Density Living in Greater Noida",
+    eyebrow: "New Launch • Phase 1",
+    title: "Where Architecture Meets Nature & Wellness",
     paragraphs: [
-      "Eldeco Group introduces Eldeco 7 Peaks Residences in Sector Omicron I, Greater Noida. A planned residential community spread across 8 acres with 7 standalone high-rise towers. Currently in its pre-launch phase, the development focuses on practical layouts, open landscapes, and lasting build quality.",
-      "With only four corner apartments per floor and four high-speed elevators in every tower, every home is 3-side open for better privacy, natural light, and cross-ventilation. Surrounded by landscaped greens and positioned close to key expressways, schools, hospitals, and commercial hubs, it offers a calm setting without losing daily connectivity.",
+      "Eldeco Group introduces Eldeco Quintessence in Sector Sigma 3, Greater Noida. A premium residential development spread across approximately 8 acres, thoughtfully planned around wellness and greenery. Featuring 7 towers with 840 residences, a striking modern glass facade, and a 1 lakh sq. ft. clubhouse, the project combines contemporary design with calm, green living.",
+      "Designed for low-density comfort, every floor houses only 4 apartments served by 4 high-speed lifts per tower. All vehicular movement and arrival lobbies are routed through the basement to keep surface landscapes safe and pedestrian-friendly. Phase 1 opens with 3 towers (360 units total), with allotment scheduled for the 1st week of January 2027.",
     ],
     stats: [
-      { value: "8 Acres", label: "Land Area" },
-      { value: "7", label: "Standalone Towers" },
-      { value: "4 / Floor", label: "Corner Apartments" },
-      { value: "4 Lifts", label: "High-Speed Per Tower" },
+      { value: "840 Units", label: "Across 7 Towers" },
+      { value: "1 Lakh Sq. Ft.", label: "Grand Clubhouse" },
+      { value: "4 / Floor", label: "4 Lifts Per Tower" },
+      { value: "Jan 2027", label: "Allotment (1st Week)" },
     ],
   },
 
+  phaseOne: {
+    towers: "3 Towers",
+    totalUnits: "360 Units",
+    breakdown: [
+      { label: "3 BHK (1,700 Sq. Ft.)", count: "240 Units" },
+      { label: "3 BHK (2,100 Sq. Ft.)", count: "120 Units" },
+    ],
+    allotment: "1st Week of January 2027",
+  },
+
+  // IDs preserved to stay compatible with VAULT_META in FloorPlans.tsx
   configurations: [
     {
       id: "3bhk-classic",
       group: "3 BHK",
-      name: "3 BHK",
-      sizeSqFt: "1,800 – 1,850 Sq. Ft.*",
-      price: "₹1.84 Cr* Onwards",
-      tag: "Signature Residence",
-      specs: ["3-Side Open Corner Layout", "4 Homes Per Floor", "4 High-Speed Lifts"],
-      planImage: "/plans/3bhk.jpg",
+      name: "3 BHK (2 Toilets)",
+      sizeSqFt: "1,700 Sq. Ft.*",
+      price: "EOI: ₹5 Lakhs",
+      eoiAmount: "₹5 Lakhs",
+      tag: "Phase 1 • 240 Units",
+      specs: [
+        "Starting BSP: ₹11,500/Sq. Ft. + Other Charges",
+        "4 Apartments Per Floor • 4 Lifts",
+        "Allotment: 1st Week of Jan 2027",
+      ],
+      planImage: "/plans/3bhk-1700.jpg",
     },
     {
       id: "3bhk-servant",
       group: "3 BHK",
-      name: "3 BHK + Servant",
-      sizeSqFt: "2,000 – 2,100 Sq. Ft.*",
-      price: "On Request",
-      tag: "Most Popular",
-      specs: ["Dedicated Servant Room", "Spacious Living & Dining", "Cross-Ventilated Design"],
-      planImage: "/plans/3bhk-servant.jpg",
+      name: "3 BHK (3 Toilets)",
+      sizeSqFt: "2,100 Sq. Ft.*",
+      price: "EOI: ₹7 Lakhs",
+      eoiAmount: "₹7 Lakhs",
+      tag: "Phase 1 • 120 Units",
+      specs: [
+        "Starting BSP: ₹11,500/Sq. Ft. + Other Charges",
+        "Modern Glass Facade Design",
+        "Basement Arrival & Vehicular Movement",
+      ],
+      planImage: "/plans/3bhk-2100.jpg",
     },
     {
       id: "4bhk-study",
       group: "4 BHK",
-      name: "4 BHK + Study",
-      sizeSqFt: "2,850 Sq. Ft.*",
-      price: "On Request",
-      tag: "Family Suite",
-      specs: ["Dedicated Study / Home Office", "Expansive Corner Vistas", "3-Side Open Privacy"],
-      planImage: "/plans/4bhk-study.jpg",
-    },
-    {
-      id: "duplex-penthouse",
-      group: "Penthouse",
-      name: "Duplex Penthouse",
-      sizeSqFt: "3,500 – 5,000 Sq. Ft.*",
-      price: "On Request",
-      tag: "Limited Edition",
-      specs: ["Double-Level Luxury Layout", "Panoramic Skyline Views", "Private Exclusive Living"],
-      planImage: "/plans/penthouse.jpg",
+      name: "4 BHK Luxury",
+      sizeSqFt: "2,700 Sq. Ft.*",
+      price: "EOI: ₹10 Lakhs",
+      eoiAmount: "₹10 Lakhs",
+      tag: "Signature Suite",
+      specs: [
+        "Starting BSP: ₹11,500/Sq. Ft. + Other Charges",
+        "Expansive 4 BHK Wellness Layout",
+        "1 Lakh Sq. Ft. Clubhouse Access",
+      ],
+      planImage: "/plans/4bhk-2700.jpg",
     },
   ] as UnitConfig[],
 
   amenities: [
-    { id: "cricket-box", title: "Cricket Box", category: "Sports & Courts", image: "/amenities/cricket.jpg" },
-    { id: "tennis-court", title: "Tennis Court", category: "Sports & Courts", image: "/amenities/tennis.jpg" },
-    { id: "pickleball-court", title: "Pickleball Court", category: "Sports & Courts", image: "/amenities/pickleball.jpg" },
-    { id: "padel-court", title: "Padel Ball Court", category: "Sports & Courts", image: "/amenities/padel.jpg" },
-    { id: "squash-court", title: "Squash Court", category: "Sports & Courts", image: "/amenities/squash.jpg" },
-    { id: "badminton-court", title: "Indoor Badminton Courts", category: "Sports & Courts", image: "/amenities/badminton.jpg" },
-    { id: "rock-climbing", title: "Rock Climbing Wall", category: "Sports & Courts", image: "/amenities/climbing.jpg" },
-    { id: "basketball-court", title: "Basketball Court", category: "Sports & Courts", image: "/amenities/basketball.jpg" },
-    { id: "football-court", title: "Football Court", category: "Sports & Courts", image: "/amenities/football.jpg" },
-    { id: "kids-play", title: "Kids Play Area", category: "Lifestyle & Community", image: "/amenities/kids.jpg" },
-    { id: "library", title: "Library", category: "Lifestyle & Community", image: "/amenities/library.jpg" },
+    { id: "clubhouse", title: "1 Lakh Sq. Ft. Clubhouse", category: "Lifestyle & Community", image: "/amenities/a1.webp" },
+    { id: "pool", title: "Swimming Pool & Kids Pool", category: "Lifestyle & Community", image: "/amenities/a2.webp" },
+    { id: "gym", title: "Gymnasium & Aerobics", category: "Lifestyle & Community", image: "/amenities/a3.webp" },
+    { id: "badminton", title: "Badminton Court", category: "Sports & Courts", image: "/amenities/a4.webp" },
+    { id: "squash", title: "Squash & Pickleball Courts", category: "Sports & Courts", image: "/amenities/a5.webp" },
+    { id: "kids-play", title: "Creche & Kids Play Area", category: "Lifestyle & Community", image: "/amenities/a6.webp" },
   ] as AmenityItem[],
 
   gallery: [
-    { src: "/gallery/g1.jpg", alt: "Eldeco 7 Peaks Residences — Exterior Elevation" },
-    { src: "/gallery/g2.jpg", alt: "Eldeco 7 Peaks Residences — Living Room Interior" },
-    { src: "/gallery/g3.jpg", alt: "Eldeco 7 Peaks Residences — Football Court" },
-    { src: "/gallery/g4.jpg", alt: "Eldeco 7 Peaks Residences — Landscaped Greens" },
-    { src: "/gallery/g5.jpg", alt: "Eldeco 7 Peaks Residences — Balcony View" },
+    { src: "/gallery/g1.jpg", alt: "Eldeco Quintessence — Modern Glass Facade" },
+    { src: "/gallery/g2.jpg", alt: "Eldeco Quintessence — Living Room Interior" },
+    { src: "/gallery/g3.jpg", alt: "Eldeco Quintessence — 1 Lakh Sq. Ft. Clubhouse" },
+    { src: "/gallery/g4.jpg", alt: "Eldeco Quintessence — Wellness & Greenery" },
+    { src: "/gallery/g5.jpg", alt: "Eldeco Quintessence — Arrival Lobby" },
   ],
 
   locationBenefits: [
-    { landmark: "Yamuna Expressway", time: "5 Mins", category: "Roads" },
-    { landmark: "Noida–Greater Noida Expressway", time: "10 Mins", category: "Roads" },
-    { landmark: "Pari Chowk (Commercial Hub)", time: "12 Mins", category: "Roads" },
-    // Add verified Schools, Hospitals, and Malls here when ready:
-    // { landmark: "Example School", time: "8 Mins", category: "Schools" },
-    // { landmark: "Example Hospital", time: "10 Mins", category: "Hospitals" },
-    // { landmark: "Example Mall", time: "12 Mins", category: "Malls" },
+    { landmark: "Delta 1 Metro Station", time: "6 km", category: "Roads" },
+    { landmark: "Pari Chowk Metro Station", time: "6 km", category: "Roads" },
+    { landmark: "Yamuna Expressway", time: "7 km", category: "Roads" },
+    { landmark: "Noida–Greater Noida Expressway", time: "7 km", category: "Roads" },
+    { landmark: "Fortis Hospital", time: "4 km", category: "Hospitals" },
   ] as LocationItem[],
 
   legal: {
     reraLine:
-      "UP RERA Registration No.: UPRERAPRJ106523/01/2026 (https://www.up-rera.in)",
+      "UP RERA Registration No.: UPRERAPRJ619565/12/2026 (https://www.up-rera.in)",
     disclaimer:
-      "The content on this website is for informational purposes only and does not constitute an offer to avail of any service. Prices mentioned are subject to change without prior notice, and properties are subject to availability. Images are for representation purposes only. This website belongs to an authorised marketing partner.",
+      "The content on this website is for informational purposes only and does not constitute an offer to avail of any service. Starting BSP of ₹11,500/Sq. Ft. excludes other applicable charges, and prices/availability are subject to change without prior notice. Images are for representation purposes only. This website belongs to an authorised marketing partner.",
   },
 };

@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
     const fromEmail =
       process.env.RESEND_FROM_EMAIL ||
-      "Eldeco 7 Peaks <onboarding@resend.dev>";
+      "Eldeco Quintessence <onboarding@resend.dev>";
     const toEmail =
       process.env.LEAD_RECIPIENT_EMAIL ||
       process.env.LEAD_NOTIFICATION_EMAIL ||

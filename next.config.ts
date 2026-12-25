@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  basePath: "/7peaks",
+  basePath: "/quintessence",
   images: {
     unoptimized: true,
     qualities: [70, 75, 90, 95],
@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/",
-        destination: "/7peaks",
+        destination: "/quintessence",
         basePath: false,
         permanent: false,
       },

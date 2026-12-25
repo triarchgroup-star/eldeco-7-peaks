@@ -14,7 +14,7 @@ import {
 import { useLenis } from "lenis/react";
 import { PROJECT_CONFIG, MOTION_EASE } from "@/app/data/projectConfig";
 
-const BANNER_SRC = `${BASE_PATH}/banners/banner1.png`;
+const BANNER_SRC = `${BASE_PATH}/banners/banner.webp`;
 const BANNER_ALT =
   "Eldeco 7 Peaks Residences — Panoramic Balcony View Overlooking Clubhouse & Greens, Sector Omicron I, Greater Noida";
 
