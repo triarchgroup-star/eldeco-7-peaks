@@ -1,5 +1,5 @@
 // app/data/projectConfig.ts
-
+export const BASE_PATH = "/7peaks";
 export type TypologyGroup = "All" | "3 BHK" | "4 BHK" | "Penthouse";
 
 export interface UnitConfig {
@@ -82,7 +82,7 @@ export const PROJECT_CONFIG = {
     startingPrice: "₹1.84 Cr* Onwards",
     reraNumber: "UPRERAPRJ106523/01/2026",
     reraUrl: "https://www.up-rera.in",
-    logoPath: "/logo.png",
+    logoPath: `${BASE_PATH}/logo.png`,
     domain: "https://eldicoproperty.in/7peaks",
     thankYouRoute: "/thank-you",
   },
@@ -94,7 +94,7 @@ export const PROJECT_CONFIG = {
     whatsappHref:
       "https://wa.me/917042080055?text=Hi%2C%20I%20am%20interested%20in%20Eldeco%207%20Peaks%20Residences%2C%20Sector%20Omicron%20I%2C%20Greater%20Noida.%20Please%20share%20the%20brochure%2C%20floor%20plans%2C%20and%20price%20list.",
     email: "realtyfmleads@gmail.com",
-    leadApiEndpoint: "/api/lead",
+    leadApiEndpoint: `${BASE_PATH}/api/lead`,
   },
   navLinks: [
     { label: "Overview", href: "#overview" },

@@ -1,5 +1,5 @@
 "use client";
-
+import { BASE_PATH } from "@/app/data/projectConfig";
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -89,7 +89,7 @@ export default function Amenities() {
             >
               <div className="relative w-full aspect-[4/3] overflow-hidden bg-surface-muted">
                 <Image
-                  src={item.image}
+                  src={`${BASE_PATH}${item.image}`}
                   alt={item.title}
                   fill
                   sizes="(max-width: 1024px) 50vw, 33vw"

@@ -1,5 +1,5 @@
 "use client";
-
+import { BASE_PATH } from "@/app/data/projectConfig";
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -23,7 +23,7 @@ import { PROJECT_CONFIG, MOTION_EASE } from "@/app/data/projectConfig";
 
 // Drop your overview interior/exterior image at public/gallery/g2.jpg
 // (or temporarily swap to "/banners/banner1.png" to preview right away)
-const OVERVIEW_IMAGE_SRC = "/gallery/o1.jpeg";
+const OVERVIEW_IMAGE_SRC = `${BASE_PATH}/gallery/o1.jpeg`;
 const OVERVIEW_IMAGE_ALT =
   "Eldeco 7 Peaks Residences — Living Room Interior, Sector Omicron I, Greater Noida";
 
